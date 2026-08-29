@@ -1,547 +1,1176 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<title>Yan Yan</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Basic Page Needs
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <meta charset="utf-8">
-  <title>Yan Yan | Personal Webpage</title>
-  <meta name="description" content="Homepage of Yan Yan">
-  <meta name="author" content="Yan Yan">
+<style>
+/* ── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; color-scheme: light; }
 
-  <!-- Mobile Specific Metas
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --ink:         #0E1117;
+  --ink-2:       #374151;
+  --side-bg:     #F8F9FB;
+  --side-text:   #0E1117;
+  --side-muted:  #5E7A96;
+  --side-rule:   #E2E8F0;
+  --sa:          #1A4FCC;
+  --ground:      #ffffff;
+  --surface:     #ffffff;
+  --accent:      #1A4FCC;
+  --accent-tint: #EDF1FF;
+  --award:       #92400E;
+  --award-bg:    #FFFBEB;
+  --award-bdr:   #FCD34D;
+  --muted:       #64748B;
+  --rule:        #E2E8F0;
+  --sidebar-w:   288px;
+}
 
-  <!-- FONT
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
+/* ── Layout ────────────────────────────────────────────── */
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--side-bg);
+  display: flex;
+  min-height: 100vh;
+}
 
-  <!-- CSS
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href=libs/external/skeleton/normalize.css>
-  <link rel="stylesheet" href=libs/external/skeleton/skeleton.css>
-  <link rel="stylesheet" href=libs/custom/my_css.css>
+/* ── Sidebar ───────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--side-bg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2.75rem 2rem 2rem;
+  border-right: 1px solid #E2E8F0;
+  flex-shrink: 0;
+}
 
-  <!-- JQuery
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <script src=libs/external/jquery-3.1.1.min.js></script>
+.profile-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  margin-bottom: 1.75rem;
+  flex-shrink: 0;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
 
-  <!-- Font-Awesome
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href=libs/external/font-awesome-4.7.0/css/font-awesome.min.css>
+.sidebar-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  color: var(--side-text);
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
 
-  <!-- Academicons
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href=libs/external/academicons-1.8.6/css/academicons.min.css>
+.section-heading-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.section-heading-row .section-heading {
+  margin-bottom: 0;
+}
+.scholar-all-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  opacity: 0.85;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.scholar-all-link:hover { opacity: 1; }
 
-  <!-- Skeleton tabs
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href=libs/external/skeleton_tabs/skeleton-tabs.css>
-  <script src=libs/external/skeleton_tabs/skeleton-tabs.js></script>
+.scholar-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--sa);
+  opacity: 0.75;
+  margin-top: 0.6rem;
+  margin-bottom: 1.75rem;
+  transition: opacity 0.2s;
+}
+.scholar-link:hover { opacity: 1; }
 
-  <!-- Timeline
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href=libs/external/timeline.css>
+.sidebar-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sa);
+  margin-bottom: 0.25rem;
+}
 
-  <!-- Scripts
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <!--<link rel="stylesheet" href=libs/external/github-prettify-theme.css>-->
-  <script src=libs/custom/my_js.js></script>
+.sidebar-dept {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.82rem;
+  color: var(--side-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
 
-  <!-- Favicon
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="icon" type="image/png" href=libs/icon.png>
-  <link rel="shortcut icon" type="image/png" href=libs/icon.png>
+.sidebar-divider {
+  height: 1px;
+  background: var(--side-rule);
+  margin: 0 0 1.5rem;
+}
 
-</head>
+.stat-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--side-text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--side-muted);
+  margin-top: 1px;
+}
+
+.contact-block {
+  margin-bottom: 1.75rem;
+}
+.contact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 2px;
+  margin-top: 0.7rem;
+}
+.contact-label:first-child { margin-top: 0; }
+.contact-val {
+  font-size: 0.78rem;
+  color: var(--side-muted);
+  line-height: 1.4;
+}
+.contact-val a {
+  color: var(--side-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.contact-val a:hover { color: var(--side-text); }
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--side-muted);
+  text-decoration: none;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--side-rule);
+  transition: color 0.15s;
+  position: relative;
+}
+nav a:last-child { border-bottom: 1px solid var(--side-rule); }
+nav a::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--sa);
+  opacity: 0;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+nav a:hover, nav a.active { color: var(--side-text); }
+nav a:hover::before, nav a.active::before { opacity: 1; }
+
+.cvm-badge {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sa);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  border-top: 1px solid var(--side-rule);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+.cvm-badge:hover { opacity: 1; }
+
+/* ── Main Content — always light ───────────────────────── */
+main {
+  flex: 1;
+  color-scheme: light;
+  background: #ffffff;
+  color: #0E1117;
+  padding: 3.5rem 4rem 7rem 3.5rem;
+  min-height: 100vh;
+}
+main, main h1, main h2, main h3, main h4,
+main p, main li, main td, main th, main span, main div,
+main .section-heading, main .section-eyebrow,
+main .bio-body, main .pub-title, main .pub-meta,
+main .member-name, main .member-meta, main .member-dest,
+main .contact-val, main .news-banner, main .member-group-heading {
+  color: #0E1117;
+}
+
+.main-inner {
+  max-width: 720px;
+}
+
+/* ── News Banner ────────────────────────────────────────── */
+.news-banner {
+  background: var(--accent-tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 4rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.news-banner strong { color: var(--ink); }
+.news-banner a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: 0.25rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0px;
+  transition: opacity 0.15s;
+}
+.news-banner a:hover { opacity: 0.7; }
+
+/* ── Section anatomy ────────────────────────────────────── */
+section { margin-bottom: 4.5rem; scroll-margin-top: 2.5rem; }
+
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.section-heading {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+
+/* ── Bio ────────────────────────────────────────────────── */
+.bio-body {
+  font-size: 1rem;
+  color: var(--ink-2);
+  line-height: 1.85;
+  max-width: 62ch;
+}
+.bio-body + .bio-body { margin-top: 1rem; }
+
+.award-chip {
+  display: inline-block;
+  background: var(--award-bg);
+  color: var(--award);
+  border: 1px solid var(--award-bdr);
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.1em 0.45em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* ── Publications ───────────────────────────────────────── */
+.pub-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pub-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.1rem 1.35rem 1rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.pub-card:hover {
+  box-shadow: 0 6px 24px rgba(26,79,204,0.08);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+}
+
+.pub-venue {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.pub-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+  text-wrap: balance;
+}
+
+.pub-authors {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 0.65rem;
+  font-style: italic;
+}
+.pub-authors .me {
+  color: var(--ink-2);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.pub-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pub-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 3px;
+  padding: 0.2em 0.65em;
+  transition: background 0.15s, color 0.15s;
+}
+.pub-links a:hover {
+  background: var(--accent-tint);
+}
+
+.scholar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  padding-bottom: 1px;
+  transition: opacity 0.15s;
+}
+.scholar-link:hover { opacity: 0.7; }
+
+/* ── Teaching ───────────────────────────────────────────── */
+.course-table { width: 100%; border-collapse: collapse; }
+.course-table tr {
+  border-bottom: 1px solid var(--rule);
+}
+.course-table tr:first-child { border-top: 1px solid var(--rule); }
+.course-table td {
+  padding: 0.65rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  vertical-align: top;
+}
+.course-table td.code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-right: 1.25rem;
+  padding-top: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.course-table td.term {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-left: 1rem;
+  padding-top: 0.75rem;
+}
+
+/* ── Members ────────────────────────────────────────────── */
+.member-group-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 1.75rem 0 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.member-group-heading:first-child { margin-top: 0; }
+
+.member-rows { display: flex; flex-direction: column; gap: 0; }
+.member-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.member-name a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.member-name a:hover {
+  border-bottom-color: var(--accent);
+}
+.member-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+  white-space: nowrap;
+  min-width: 160px;
+}
+.member-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.member-dest {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  white-space: nowrap;
+  text-align: right;
+}
+.member-first-job::before {
+  content: 'First Employment: ';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 1px;
+}
+.member-next-job::before {
+  content: 'Next: ';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 1px;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+footer {
+  margin-top: 5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+footer a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+footer a:hover { color: var(--ink); }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    position: static;
+    flex-direction: column;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+  .cvm-badge { margin-top: 1rem; padding-top: 1rem; }
+  main { padding: 2rem 1.25rem 5rem; }
+  .member-name { min-width: 130px; }
+}
+
+@media (max-width: 520px) {
+  main { padding: 1.5rem 1rem 4rem; }
+  .member-row { flex-wrap: wrap; }
+  .member-dest { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-card, nav a, .cvm-badge { transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<!-- ── Sidebar ──────────────────────────────────────────── -->
 <body>
+<aside class="sidebar">
+  <img class="profile-photo" src="data:image/jpeg;base64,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" alt="Prof. Yan Yan" />
 
-  <!-- Primary Page Layout
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <div class="container">
+  <div class="sidebar-name">Yan Yan</div>
+  <div class="sidebar-role">Associate Professor</div>
+  <div class="sidebar-dept">Department of Computer Science<br>University of Illinois Chicago</div>
+  <a class="scholar-link" href="https://scholar.google.com/citations?user=zhi-j1wAAAAJ&sortby=pubdate" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="margin-right:0.35rem;flex-shrink:0"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.5V20h4v-7h9v7h4V9.5H24z" fill="currentColor"/></svg>Google Scholar</a>
 
-    <section class="header">
-      <div class="row">
-        <div class="three columns">
-          <a href=""><img class="u-max-full-width" src='assets/profile-pics/citations.jpeg'></a>
-        </div>
-        <div class="nine columns main-description">
-            <h1>Yan Yan</h1>
-            <p>Associate Professor</p>
-            <p>Department of Computer Science</p>
-            <p>University of Illinois Chicago</p>
-            <p>office: CDRLC 5433 </p>
-            <p>email: yyan55 [AT] uic.edu</p>
-            <p>
-              <span onclick="window.open('https://scholar.google.com/citations?user=zhi-j1wAAAAJ&hl=en')" style="cursor: pointer">
-                <i class="ai ai-google-scholar ai-lg" aria-hidden="true"></i>
-              </span>
-            </p>
-        </div>
-      </div>
-    </section>
-	  
-<p style="color:red"><b> News: </b></p>
-	  
-<p style="color:red">[Top] In Fall 2027, I have multiple openings for postdocs and Ph.D students in the fileds of computer vision, biomedical image analysis, multimedia and machine learning. Feel free to contact me with your CV.</p>
+  <div class="sidebar-divider"></div>
 
-<p> </p>
-	  
-    <div class="navbar-spacer"></div>
-    <nav class="navbar">
-      <div class="container">
-        <ul class="navbar-list">
-          <li class="navbar-item"><a class="navbar-link" href=index.html#bio>Bio</a></li>
-          <li class="navbar-item"><a class="navbar-link" href=index.html#publications>Publications</a></li>
-          <li class="navbar-item"><a class="navbar-link" href=index.html#projects>Projects</a></li>
-	  <li class="navbar-item"><a class="navbar-link" href=index.html#teaching>Teaching</a></li>
-          <li class="navbar-item"><a class="navbar-link" href=index.html#lab>Students</a></li>
-	  <li class="navbar-item"><a class="navbar-link" href=https://iitcvmlab.github.io>CVM-Lab</a></li>		
-        </ul>
-      </div>
-    </nav>
-
-    <!-- ========== BIO ========== -->
-<div class="docs-section" id="bio">
-  <h4>Bio</h4>
-<p>Dr. Yan Yan is currently a tenured Associate Professor in the Department of Computer Science at the University of Illinois Chicago. 
-	He received his Ph.D. in Computer Science at the University of Trento.
-	He has published 200+ research papers in the fields of computer vision, multimedia and machine learning. 
-	He received IBM Best Student Paper Award in ICPR 2014, Best Paper Award in ACM Multimedia 2015 and Best Paper Finalist in ACM Multimedia 2018. 
-	He has served as the General Chair for ACM ICMR 2025 and as Area Chairs for major computer vision and multimedia conferences including CVPR, ICCV, ECCV, BMVC, ACM Multimedia, ICLR and NeurIPS.
-	He also served as associate editors in Neurocomputing, Computer Vision and Image Understanding (CVIU), Machine Vision and Applications (MVA), Image and Vision Computing (IVC), 
-	and guest editors in IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 
-	Computer Vision and Image Understanding (CVIU) and ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM). 
-	Know more information please check the <a href="https://iitcvmlab.github.io/" target="_blank">CVM-LAB</a>.  
-  </p>
-</div>
-
-
-<!-- ========== PUBLICATIONS ========== -->
-<div class="docs-section" id="publications">
-  <h4>Publications</h4>
-
-  <p>Most recent publications on <a href="https://scholar.google.com/citations?user=zhi-j1wAAAAJ&hl=en" target="_blank">Google Scholar</a>.<br/>
-  </p>
-
-  <ul class="tab-nav">
-    <li><div class="button active" data-ref="#papers-selected">Selected</div></li>
-  </ul>
-
-
-	
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/NIPS2023_Yuzhang.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>MIM4DD: Mutual Information Maximization for Dataset Distillation</b></p >
-          <p>Yuzhang Shang, Zhihang Yuan, Yan Yan</p >
-          <p><i>Conference on Neural Information Processing Systems (NeurIPS), 2023</i></p >
-            <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/" target="_blank">Paper</a >
-<!--              <a class="button" href="https://github.com/" target="_blank">Code</a > -->
-            
-          </div> 
-        </div> 
-        <div style="height:34px"></div>
-      </div>
-
-
-
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/NIPS2023_Ye.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Boundary Guided Mixing Trajectory for Semantic Control with Diffusion Models</b></p >
-          <p>Ye Zhu, Yu Wu, Zhiwei Deng, Olga Russakovsky, Yan Yan</p >
-          <p><i>Conference on Neural Information Processing Systems (NeurIPS), 2023</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/abs/2302.08357" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/L-YeZhu/BoundaryDiffusion" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	
-	
-
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ICCV2023_Bin.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Towards Saner Deep Image Registration</b></p >
-          <p>Bin Duan, Ming Zhong, Yan Yan</p >
-          <p><i>IEEE International Conference on Computer Vision (ICCV), 2023</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/abs/2307.09696" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/tuffr5/Saner-deep-registration" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	
-
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ICCV2023_Yuzhang.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Causal-DFQ: Causality Guided Data-free Network Quantization</b></p >
-          <p>Yuzhang Shang, Bingxin Xu, Gaowen Liu, Ramana Kompella, Yan Yan</p >
-          <p><i>IEEE International Conference on Computer Vision (ICCV), 2023</i></p >
-          <div class="paper-buttons">
-            
-             <a class="button" href="https://arxiv.org/pdf/" target="_blank">Paper</a >
-<!--                 <a class="button" href="https://github.com/" target="_blank">Code</a >   -->
-            
-          </div> 
-        </div>
-        <div style="height:34px"></div>
-      </div>	
-		
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/CVPR2023_Yuzhang.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Post-training Quantization on Diffusion Models</b></p >
-          <p>Yuzhang Shang, Zhihang Yuan, Bin Xie, Bingzhe Wu, Yan Yan</p >
-          <p><i>IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2023</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/abs/2211.15736" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/42Shawn/PTQ4DM" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	
-	
-	
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ICLR2023_Ye.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Discrete Contrastive Diffusion for Cross-Modal Music and Image Generation</b></p >
-          <p>Ye Zhu, Yu Wu, Kyle Olszewski, Jian Ren, Sergey Tulyakov, Yan Yan</p >
-          <p><i>International Conference on Learning Representations (ICLR), 2023</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2206.07771.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/L-YeZhu/CDCD" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>			
-	
-	
-	    
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/SYZ_ECCV1.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Lipschitz Continuity Retained Binary Neural Network</b></p >
-          <p>Yuzhang Shang, Dan Xu, Bin Duan, Ziliang Zong, Liqiang Nie, Yan Yan</p >
-          <p><i>European Conference on Computer Vision (ECCV), 2022</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2207.06540.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/42Shawn/LCR_BNN" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	  	    
-	    
-
-	
-	
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ECCV2022_keshav.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Learning Omnidirectional Flow in 360-degree Video via Siamese Representation</b></p >
-          <p>Keshav Bhandari, Bin Duan, Gaowen Liu, Hugo Latapie, Ziliang Zong, Yan Yan</p >
-          <p><i>European Conference on Computer Vision (ECCV), 2022</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2208.03620.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://siamlof.github.io/" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>		
-	
-	
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/SYZ_ECCV2.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Network Binarization via Contrastive Learning</b></p >
-          <p>Yuzhang Shang, Dan Xu, Ziliang Zong, Liqiang Nie, Yan Yan</p >
-          <p><i>European Conference on Computer Vision (ECCV), 2022</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2207.02970.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/42Shawn/CMIM" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	  	    	
-
-	
-	
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ECCV2022_Ye.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Quantized GAN for Complex Music Generation from Dance Videos</b></p >
-          <p>Ye Zhu, Kyle Olszewski, Yu Wu, Panos Achlioptas, Menglei Chai, Yan Yan, Sergey Tulyakov</p >
-          <p><i>European Conference on Computer Vision (ECCV), 2022</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2204.00604.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/L-YeZhu/D2M-GAN" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	  	   	
-	
-
-	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ICCV2021_Yuzhang.jpeg" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Lipschitz Continuity Guided Knowledge Distillation</b></p >
-          <p>Yuzhang Shang, Bin Duan, Ziliang Zong, Liqiang Nie, Yan Yan</p >
-          <p><i>IEEE International Conference on Computer Vision (ICCV), 2021</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://openaccess.thecvf.com/content/ICCV2021/papers/Shang_Lipschitz_Continuity_Guided_Knowledge_Distillation_ICCV_2021_paper.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/42Shawn/LONDON/tree/master" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	  	  	
-	
-	
- 	<div class="project-column">
-            <div class="project-container">
-                <div class="project-image-container">
-                  <img src="assets/projects/ECCV2020_Ye.png" class="u-max-full-width" class="center">
-                </div> 
-              </div>
-        </div>
-
-        <div class="paper-columns">
-        <div class="paper">
-          <p class="title"><b>Describing Unseen Videos via Multi-Modal Cooperative Dialog Agents</b></p >
-          <p>Ye Zhu, Yu Wu, Yi Yang, Yan Yan</p >
-          <p><i>European Conference on Computer Vision (ECCV), 2020</i></p >
-           <div class="paper-buttons">
-            
-              <a class="button" href="https://arxiv.org/pdf/2008.07935.pdf" target="_blank">Paper</a >
-              <a class="button" href="https://github.com/L-YeZhu/Video-Description-via-Dialog-Agents-ECCV2020" target="_blank">Code</a >
-            
-          </div>
-        </div>
-        <div style="height:34px"></div>
-      </div>	  	   	
-	
-
-</div>
-
-
-<!-- ========== TEACHING ========== -->
-<div class="docs-section" id="teaching">
-  <h4>Teaching</h4> 
-	UIC CS 412: Introduction to Machine Learning (Fall 2026) <br/>
-    UIC CS 512: Advanced Machine Learning (Fall 2025) <br/>
-	UIC CS 514: Applied Artificial Intelligence (Spring 2026) <br/>
-    UIC CS 594: Energy Efficient Deep Learning (Spring 2025) <br/>
-    IIT CS 577: Deep Learning (Fall 2023) <br/>	    		
-    IIT CS 584: Machine Learning (Spring 2024, Spring 2023, Fall 2022, Fall 2021, Spring 2021) <br/>	    	
-    IIT CS 595: Advanced Topics on Computer Vision and Multimedia (Spring 2022) <br/>		
-
-
-
-<!-- ========== LAB ========== -->
-<div class="docs-section" id="lab">
-  <h4>Members</h4>   
-	<p> Computer Vision and Multimedia Lab on <a href="https://iitcvmlab.github.io/" target="_blank">CVM-LAB</a><br/>  </p>	
-	<b> Current PhD students:</b> <br/> 
-	<a href="https://changchangsun.github.io/Changchangsun/">Changchang Sun </a>(Fall 2021-current, B.S./M.S.: Shandong University) <br/>
-	<a href="https://ichbill.github.io/">Zhenghao Zhao </a>(Fall 2022-current, M.S.: IIT) <br/>
-	<a href="https://weitaikang.github.io">Weitai Kang </a>(Fall 2022-current, B.S.: Sun Yat-sen University) <br/>
-	<a href="https://adreamwu.github.io/">Junyi Wu </a>(Spring 2023-current, B.S.: Sun Yat-sen University) <br/>
-	Gengyu Zhang (Spring 2023-current, M.S.: University of Georgia) <br/>
-	<a href="https://hatchetproject.github.io/">Haoxuan Wang </a>(Fall 2023-current, B.S./M.S.: Shanghai Jiao Tong University) <br/>	
-	<a href="https://brack-wang.github.io/">Feiran Wang </a>(Spring 2024-current, M.S.: University of Illinois Urbana-Champaign) <br/>
-	Jiachen Tao (Fall 2024-current, B.S.: Zhejiang University) <br/>
-	Wenxin Rong (Fall 2026-current, B.S.: University of Science and Technology of China) <br/>
-	Zhenyuan Ma (Fall 2026-current, B.S.: University of Science and Technology of China) <br/>
-
-	<p> </p>
-		
-        <b> Alumni:</b> <br/> 
-	Postdocs and PhDs:<br>	
-	<a href="https://scholar.google.com/citations?user=NIv_aeQAAAAJ&hl=en">Gaowen Liu</a> (Postdoc 2018-2020, First Employment: Research Scientist at Cisco Research) <br/>		
-	<a href="https://userweb.cs.txstate.edu/~k_b459/">Keshav Bhandari </a>(PhD 2018-2022, First Employment: Sr. Software Engineer at Tesla) <br/> 
-	<a href="https://l-yezhu.github.io/">Ye Zhu</a> (PhD 2019-2023, First Employment: Postdoctoral Researcher at Princeton University) <br/>
-	<a href="https://scholar.google.com/citations?user=04SJDVoAAAAJ&hl=en">Bin Duan</a> (PhD 2019-2024, First Employment: Postdoctoral Researcher at the University of Michigan) <br/>
-        <a href="https://42shawn.github.io/yuzhang.io/">Yuzhang Shang</a> (PhD 2021-2025, First Employment: Assistant professor at the University of Central Florida) <br/>
-	
-	<p> </p>
-	Visitings:<br>	
-	<a href="https://scholar.google.com/citations?user=9zJkeEMAAAAJ&hl=en">Hao Tang</a> (Visiting PhD 2018-2019 from University of Trento, Next: Postdoc at ETH Zürich) <br/> 
-	<a href="https://scholar.google.com.au/citations?user=gB6Xq5IAAAAJ&hl=en">Yutian Lin</a> (Visiting PhD 2018-2019 from University of Technology Sydney, Next: Associate Professor at Wuhan University) <br/> 
-	<a href="https://scholar.google.com/citations?user=kxD8RqQAAAAJ&hl=zh-CN">Xianjin Han</a> (Visiting PhD 2019-2020 from Shandong University, Next: Postdoc at National University of Singapore) <br/> 
-	<a href="https://zhennaziyu.github.io/homepage/">Na Zheng</a> (Visiting PhD 2019-2020 from Shandong University, Next: Postdoc at National University of Singapore) <br/> 
-	<a href="https://scholar.google.com.hk/citations?user=vcMHRWEAAAAJ&hl=zh-CN">Aihua Zheng</a> (Visiting Professor 2019-2020 from Anhui University) <br/> 
-	<a href="https://scholar.google.com/citations?user=nmOw8o0AAAAJ&hl=en">Songsong Wu</a> (Visiting Professor 2018-2019 from Nanjing University of Posts and Telecommunications) <br/> 
-
-	
-	<p> </p>
-	Masters with Thesis:<br>	
-	Castaneda Lopez Luis (Master 2022, First Employment: Software Engineer at NextShift)<br/> 
-	Chaguer Reda (Master 2022, First Employment: Software Engineer at Meta)<br/> 
-	Elomari Alaoui Ismail (Master 2022, First Employment: Software Dev Engineer at Amazon)<br/> 	
-	
-	Jorge Cervera Perez (Master 2021, First Employment: Senior Software Engineer at Qualcomm)<br/> 
-	De Miguel Juan Carlos (Master 2021, First Employment: Data Scientist at Caterpillar Inc)<br/> 
-	Ali Issaoui (Master 2021, First Employment: Software Engineer at Amazon Web Services)<br/> 
-
-	Nikhil Sharma (Fall 2023-Spring 2025, M.S.: IIT) <br/>
-
-	
-	<p> </p>
-	Undergraduates:<br>
-	
-	Mario A. DeLaGarza (Undergraduate 2019, First Employment: Software Engineer at Google) <br/>
-	Theo William Guidroz (Undergraduate 2021-2022, First Employment: Software Engineer at Google) <br/>
-	
-	Chengyuan Xue (University of Toronto REU 2023, Next: University of Toronto) <br/>
-	William Zhu (UChicago High School Student 2022, Next: Yale University) <br/>
-	Kavya Uppal (Illinois Mathematics and Science Academy High School Student 2023) <br/>
-	
-<div class="docs-section">
-  <h4>Misc</h4>
-  <p> This website was built with <a href="https://jekyllrb.com">jekyll</a> based on a template by <a href="https://github.com/msaveski/www_personal">Martin Saveski</a>.  </p>
-
-
-</div>
-
-
-
-    <div class="footer">
-      <div class="row">
-        <div class="four columns">
-          Yan Yan
-        </div>
-        <div class="four columns">
-          email: yyan55 [AT] uic.edu
-        </div>
-        <div class="four columns">
-          <span onclick="window.open('https://scholar.google.com/citations?user=zhi-j1wAAAAJ&hl=en')" style="cursor: pointer">
-            <i class="ai ai-google-scholar ai-lg" aria-hidden="true"></i>
-          </span>
-        </div>
-      </div>
-    </div>
-
+<div class="contact-block">
+    <span class="contact-label">Office</span>
+    <div class="contact-val">CDRLC 5433</div>
+    <span class="contact-label">Email</span>
+    <div class="contact-val"><a href="mailto:yyan55@uic.edu">yyan55@uic.edu</a></div>
   </div>
 
-  <!-- Google Analytics -->
-  <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  <nav aria-label="Page sections">
+    <a href="#bio">Biography</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#members">Lab Members</a>
+  </nav>
 
-  ga('create', 'UA-46778883-1', 'auto');
-  ga('send', 'pageview');
+  <a class="cvm-badge" href="https://cvm-lab.cs.uic.edu" target="_blank" rel="noopener">
+    CVM Lab →
+  </a>
+</aside>
 
+<!-- ── Main ─────────────────────────────────────────────── -->
+<main>
+  <div class="main-inner">
+
+    <!-- Recruiting Banner -->
+    <div class="news-banner">
+      <strong>Now Recruiting — Fall 2027:</strong> Multiple openings for postdocs &amp; Ph.D. students in computer vision, biomedical image analysis, multimedia, machine learning, and robotics.
+      <a href="mailto:yyan55@uic.edu">Contact with CV →</a>
+    </div>
+
+    <!-- Bio -->
+    <section id="bio">
+      <span class="section-eyebrow">About</span>
+      <h2 class="section-heading">Biography</h2>
+      <p class="bio-body">
+        Dr. Yan Yan is a tenured Associate Professor in the Department of Computer Science at the University of Illinois Chicago. He received his Ph.D. in Computer Science from the University of Trento and has published 200+ research papers across computer vision, multimedia, and machine learning. He received the <span class="award-chip">IBM Best Student Paper</span> at ICPR 2014, the <span class="award-chip">Best Paper Award</span> at ACM Multimedia 2015, and was a <span class="award-chip">Best Paper Finalist</span> at ACM Multimedia 2018. He has served as General Chair for ACM ICMR 2025 and as Area Chair for CVPR, ICCV, ECCV, BMVC, ACM Multimedia, ICLR, NeurIPS, and AAAI. He is an Associate Editor for Neurocomputing, CVIU, MVA, and IVC, and a Guest Editor for IEEE TPAMI, CVIU, and ACM TOMM.
+      </p>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <span class="section-eyebrow">Research</span>
+      <div class="section-heading-row">
+        <h2 class="section-heading">Selected Publications</h2>
+        <a class="scholar-all-link" href="https://scholar.google.com/citations?user=zhi-j1wAAAAJ&sortby=pubdate" target="_blank" rel="noopener">Full list on Google Scholar →</a>
+      </div>
+
+      <div class="pub-grid">
+
+        <div class="pub-card">
+          <span class="pub-venue">ICML 2026</span>
+          <div class="pub-title">ReflFlow: Learning Geometry-Guided Ray Tracing for Dynamic Specular Reconstruction</div>
+          <div class="pub-authors">Jiachen Tao, Junyi Wu, Haoxuan Wang, Zongxin Yang, Dawen Cai, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2026</span>
+          <div class="pub-title">RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction</div>
+          <div class="pub-authors">Feiran Wang, Zhihang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2026</span>
+          <div class="pub-title">VLA Knows Its Limits</div>
+          <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Ramana Rao Kompella, Gaowen Liu</div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2026</span>
+          <div class="pub-title">Consistent Instance Field for Dynamic Scene Understanding</div>
+          <div class="pub-authors">Junyi Wu, Van Nguyen Nguyen, Benjamin Planche, Jiachen Tao, Changchang Sun, Zhongpai Gao, Zhenghao Zhao, Anwesa Choudhuri, Gengyu Zhang, Meng Zheng, Feiran Wang, Terrence Chen, <span class="me">Yan Yan</span>, Ziyan Wu</div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2026</span>
+          <div class="pub-title">VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction</div>
+          <div class="pub-authors">Weitai Kang, Jason Kuen, Mingfei Ren, Zhe Wei, <span class="me">Yan Yan</span>, Kunpeng Liu</div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICLR 2026</span>
+          <div class="pub-title">Real-Time Robot Execution with Masked Action Chunking</div>
+          <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Yuzhang Shang, Ramana Rao Kompella, Gaowen Liu</div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICLR 2026</span>
+          <div class="pub-title">GuirlVG: Incentivize GUI Visual Grounding via Empirical Exploration on Reinforcement Learning</div>
+          <div class="pub-authors">Weitai Kang, Bingkun Lei, Gaowen Liu, Chengyu Ding, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICLR 2026</span>
+          <div class="pub-title">CogniMap3D: Cognitive 3D Mapping and Rapid Retrieval</div>
+          <div class="pub-authors">Feiran Wang, Junyi Wu, Dawen Cai, Yuheng Hong, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2025</span>
+          <div class="pub-title">X-Field: A Physically Informed Representation for 3D X-ray Reconstruction</div>
+          <div class="pub-authors">Feiran Wang, Jiachen Tao, Junyi Wu, Haoxuan Wang, Bin Duan, Kai Wang, Zongxin Yang, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2025</span>
+          <div class="pub-title">Orientation-anchored Hyper-Gaussian for 4D Reconstruction from Casual Videos</div>
+          <div class="pub-authors">Junyi Wu, Jiachen Tao, Haoxuan Wang, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2025</span>
+          <div class="pub-title">Efficient Multimodal Dataset Distillation via Generative Models</div>
+          <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2025</span>
+          <div class="pub-title">Robin3D: Improving 3D Large Language Model via Robust Instruction Tuning</div>
+          <div class="pub-authors">Weitai Kang, Haifeng Huang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2025</span>
+          <div class="pub-title">CaO2: Rectifying Inconsistencies in Diffusion-Based Dataset Distillation</div>
+          <div class="pub-authors">Haoxuan Wang, Zhenghao Zhao, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2025</span>
+          <div class="pub-title">QuEST: Low-Bit Diffusion Model Quantization via Efficient Selective Finetuning</div>
+          <div class="pub-authors">Haoxuan Wang, Yuzhang Shang, Zhihang Yuan, Junyi Wu, Junchi Yan, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2025</span>
+          <div class="pub-title">LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models</div>
+          <div class="pub-authors">Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2025</span>
+          <div class="pub-title">MaskSAM: Auto-Prompt SAM with Mask Classification for Volumetric Medical Image Segmentation</div>
+          <div class="pub-authors">Bin Xie, Hao Tang, Bin Duan, Dawen Cai, <span class="me">Yan Yan</span>, Gady Agam</div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICLR 2025</span>
+          <div class="pub-title">Intent3D: 3D Object Detection in RGB-D Scans Based on Human Intention</div>
+          <div class="pub-authors">Weitai Kang, Mengxue Qu, Jyoti Kini, Yunchao Wei, Mubarak Shah, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2025</span>
+          <div class="pub-title">Enhancing Dance-to-Music Generation via Negative Conditioning Latent Diffusion Model</div>
+          <div class="pub-authors">Changchang Sun, Gaowen Liu, Charles Fleming, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2025</span>
+          <div class="pub-title">Distilling Long-tailed Datasets</div>
+          <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Yuzhang Shang, Kai Wang, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2024</span>
+          <div class="pub-title">Versatile Navigation under Partial Observability via Value-Guided Diffusion Policy</div>
+          <div class="pub-authors">Gengyu Zhang, Hao Tang, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2024</span>
+          <div class="pub-title">Enhancing Post-training Quantization Calibration through Contrastive Learning</div>
+          <div class="pub-authors">Yuzhang Shang, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2024</span>
+          <div class="pub-title">On the Faithfulness of Vision Transformer Explanations</div>
+          <div class="pub-authors">Junyi Wu, Weitai Kang, Hao Tang, Yuan Hong, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2024</span>
+          <div class="pub-title">Token Transformation Matters: Towards Faithful Post-hoc Explanation for Vision Transformer</div>
+          <div class="pub-authors">Junyi Wu, Bin Duan, Weitai Kang, Hao Tang, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2024</span>
+          <div class="pub-title">Efficient Multitask Dense Predictor via Binarization</div>
+          <div class="pub-authors">Yuzhang Shang, Dan Xu, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2024</span>
+          <div class="pub-title">SegVG: Transferring Object Bounding Box to Segmentation for Visual Grounding</div>
+          <div class="pub-authors">Weitai Kang, Gaowen Liu, Mubarak Shah, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2024</span>
+          <div class="pub-title">Dataset Quantization with Active Learning based Adaptive Sampling</div>
+          <div class="pub-authors">Zhenghao Zhao, Yuzhang Shang, Junyi Wu, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2024</span>
+          <div class="pub-title">PTQ4DiT: Post-training Quantization for Diffusion Transformers</div>
+          <div class="pub-authors">Junyi Wu, Haoxuan Wang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2023</span>
+          <div class="pub-title">MIM4DD: Mutual Information Maximization for Dataset Distillation</div>
+          <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">NeurIPS 2023</span>
+          <div class="pub-title">Boundary Guided Mixing Trajectory for Semantic Control with Diffusion Models</div>
+          <div class="pub-authors">Ye Zhu, Yu Wu, Zhiwei Deng, Olga Russakovsky, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2023</span>
+          <div class="pub-title">Towards Saner Deep Image Registration</div>
+          <div class="pub-authors">Bin Duan, Ming Zhong, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2023</span>
+          <div class="pub-title">Causal-DFQ: Causality Guided Data-free Network Quantization</div>
+          <div class="pub-authors">Yuzhang Shang, Bingxin Xu, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">CVPR 2023</span>
+          <div class="pub-title">Post-training Quantization on Diffusion Models</div>
+          <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, Bin Xie, Bingzhe Wu, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICLR 2023</span>
+          <div class="pub-title">Discrete Contrastive Diffusion for Cross-Modal Music and Image Generation</div>
+          <div class="pub-authors">Ye Zhu, Yu Wu, Kyle Olszewski, Jian Ren, Sergey Tulyakov, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2022</span>
+          <div class="pub-title">Lipschitz Continuity Retained Binary Neural Network</div>
+          <div class="pub-authors">Yuzhang Shang, Dan Xu, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2022</span>
+          <div class="pub-title">Learning Omnidirectional Flow in 360° Video via Siamese Representation</div>
+          <div class="pub-authors">Keshav Bhandari, Bin Duan, Gaowen Liu, Hugo Latapie, Ziliang Zong, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2022</span>
+          <div class="pub-title">Network Binarization via Contrastive Learning</div>
+          <div class="pub-authors">Yuzhang Shang, Dan Xu, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2022</span>
+          <div class="pub-title">Quantized GAN for Complex Music Generation from Dance Videos</div>
+          <div class="pub-authors">Ye Zhu, Kyle Olszewski, Yu Wu, Panos Achlioptas, Menglei Chai, <span class="me">Yan Yan</span>, Sergey Tulyakov</div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ICCV 2021</span>
+          <div class="pub-title">Lipschitz Continuity Guided Knowledge Distillation</div>
+          <div class="pub-authors">Yuzhang Shang, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+        <div class="pub-card">
+          <span class="pub-venue">ECCV 2020</span>
+          <div class="pub-title">Describing Unseen Videos via Multi-Modal Cooperative Dialog Agents</div>
+          <div class="pub-authors">Ye Zhu, Yu Wu, Yi Yang, <span class="me">Yan Yan</span></div>
+          <div class="pub-links"><a href="#">Paper</a><a href="#">Code</a></div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Teaching -->
+    <section id="teaching">
+      <span class="section-eyebrow">Courses</span>
+      <h2 class="section-heading">Teaching</h2>
+
+      <table class="course-table" aria-label="Courses taught">
+        <tbody>
+          <tr>
+            <td class="code">UIC CS 412</td>
+            <td>Introduction to Machine Learning</td>
+            <td class="term">Fall 2026</td>
+          </tr>
+          <tr>
+            <td class="code">UIC CS 514</td>
+            <td>Applied Artificial Intelligence</td>
+            <td class="term">Spring 2026</td>
+          </tr>
+          <tr>
+            <td class="code">UIC CS 512</td>
+            <td>Advanced Machine Learning</td>
+            <td class="term">Fall 2025</td>
+          </tr>
+          <tr>
+            <td class="code">UIC CS 594</td>
+            <td>Energy Efficient Deep Learning</td>
+            <td class="term">Spring 2025</td>
+          </tr>
+          <tr>
+            <td class="code">IIT CS 577</td>
+            <td>Deep Learning</td>
+            <td class="term">Fall 2023</td>
+          </tr>
+          <tr>
+            <td class="code">IIT CS 584</td>
+            <td>Machine Learning</td>
+            <td class="term">Spr'24, Spr'23, Fall'22, Fall'21, Spr'21</td>
+          </tr>
+          <tr>
+            <td class="code">IIT CS 595</td>
+            <td>Advanced Topics: Computer Vision &amp; Multimedia</td>
+            <td class="term">Spring 2022</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Members -->
+    <section id="members">
+      <span class="section-eyebrow">Lab</span>
+      <h2 class="section-heading">CVM Lab Members</h2>
+
+      <div class="member-group-heading">Current PhD Students</div>
+      <div class="member-rows">
+        <div class="member-row">
+          <span class="member-name"><a href="https://changchangsun.github.io/Changchangsun/" target="_blank" rel="noopener">Changchang Sun</a></span>
+          <span class="member-meta">Fall 2021 – present · B.S./M.S., Shandong University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://ichbill.github.io/" target="_blank" rel="noopener">Zhenghao Zhao</a></span>
+          <span class="member-meta">Fall 2022 – present · M.S., IIT</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://weitaikang.github.io" target="_blank" rel="noopener">Weitai Kang</a></span>
+          <span class="member-meta">Fall 2022 – present · B.S., Sun Yat-sen University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://adreamwu.github.io/" target="_blank" rel="noopener">Junyi Wu</a></span>
+          <span class="member-meta">Spring 2023 – present · B.S., Sun Yat-sen University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Gengyu Zhang</span>
+          <span class="member-meta">Spring 2023 – present · M.S., University of Georgia</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://hatchetproject.github.io/" target="_blank" rel="noopener">Haoxuan Wang</a></span>
+          <span class="member-meta">Fall 2023 – present · B.S./M.S., Shanghai Jiao Tong University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://brack-wang.github.io/" target="_blank" rel="noopener">Feiran Wang</a></span>
+          <span class="member-meta">Spring 2024 – present · M.S., UIUC</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Jiachen Tao</span>
+          <span class="member-meta">Fall 2024 – present · B.S., Zhejiang University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Wenxin Rong</span>
+          <span class="member-meta">Fall 2026 – present · B.S., University of Science and Technology of China (USTC)</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Zhenyuan Ma</span>
+          <span class="member-meta">Fall 2026 – present · B.S., University of Science and Technology of China (USTC)</span>
+        </div>
+      </div>
+
+      <div class="member-group-heading">PhD &amp; Postdoc Alumni</div>
+      <div class="member-rows">
+        <div class="member-row">
+          <span class="member-name"><a href="https://42shawn.github.io/yuzhang.io/" target="_blank" rel="noopener">Yuzhang Shang</a></span>
+          <span class="member-meta">PhD 2021–2025</span>
+          <span class="member-dest member-first-job">Asst. Prof., Univ. of Central Florida</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://scholar.google.com/citations?user=04SJDVoAAAAJ&hl=en" target="_blank" rel="noopener">Bin Duan</a></span>
+          <span class="member-meta">PhD 2019–2024</span>
+          <span class="member-dest member-first-job">Postdoc, Univ. of Michigan</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://l-yezhu.github.io/" target="_blank" rel="noopener">Ye Zhu</a></span>
+          <span class="member-meta">PhD 2019–2023</span>
+          <span class="member-dest member-first-job">Postdoc, Princeton University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Keshav Bhandari</span>
+          <span class="member-meta">PhD 2018–2022</span>
+          <span class="member-dest member-first-job">Sr. Software Engineer, Tesla</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://scholar.google.com/citations?user=NIv_aeQAAAAJ&hl=en" target="_blank" rel="noopener">Gaowen Liu</a></span>
+          <span class="member-meta">Postdoc 2018–2020</span>
+          <span class="member-dest member-first-job">Research Scientist, Cisco Research</span>
+        </div>
+      </div>
+
+      <div class="member-group-heading">Visiting Scholars</div>
+      <div class="member-rows">
+        <div class="member-row">
+          <span class="member-name">Hao Tang</span>
+          <span class="member-meta">Visiting PhD 2018–2019, Univ. of Trento</span>
+          <span class="member-dest member-next-job">Postdoc, ETH Zürich</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name"><a href="https://scholar.google.com.au/citations?user=gB6Xq5IAAAAJ&hl=en" target="_blank" rel="noopener">Yutian Lin</a></span>
+          <span class="member-meta">Visiting PhD 2018–2019, Univ. of Technology Sydney</span>
+          <span class="member-dest member-next-job">Assoc. Prof., Wuhan University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Xianjin Han</span>
+          <span class="member-meta">Visiting PhD 2019–2020, Shandong University</span>
+          <span class="member-dest member-next-job">Postdoc, NUS</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Na Zheng</span>
+          <span class="member-meta">Visiting PhD 2019–2020, Shandong University</span>
+          <span class="member-dest member-next-job">Postdoc, NUS</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Aihua Zheng</span>
+          <span class="member-meta">Visiting Professor 2019–2020, Anhui University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Songsong Wu</span>
+          <span class="member-meta">Visiting Professor 2018–2019, Nanjing Univ. of Posts &amp; Telecomm.</span>
+        </div>
+      </div>
+
+      <div class="member-group-heading">Masters with Thesis</div>
+      <div class="member-rows">
+        <div class="member-row">
+          <span class="member-name">Nikhil Sharma</span>
+          <span class="member-meta">M.S. IIT, Fall 2023–Spring 2025</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Castaneda Lopez Luis</span>
+          <span class="member-meta">Master 2022</span>
+          <span class="member-dest member-first-job">Software Engineer, NextShift</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Chaguer Reda</span>
+          <span class="member-meta">Master 2022</span>
+          <span class="member-dest member-first-job">Software Engineer, Meta</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Elomari Alaoui Ismail</span>
+          <span class="member-meta">Master 2022</span>
+          <span class="member-dest member-first-job">Software Dev Engineer, Amazon</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Jorge Cervera Perez</span>
+          <span class="member-meta">Master 2021</span>
+          <span class="member-dest member-first-job">Sr. Software Engineer, Qualcomm</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">De Miguel Juan Carlos</span>
+          <span class="member-meta">Master 2021</span>
+          <span class="member-dest member-first-job">Data Scientist, Caterpillar Inc</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Ali Issaoui</span>
+          <span class="member-meta">Master 2021</span>
+          <span class="member-dest member-first-job">Software Engineer, AWS</span>
+        </div>
+      </div>
+
+      <div class="member-group-heading">Undergraduates &amp; High School Students</div>
+      <div class="member-rows">
+        <div class="member-row">
+          <span class="member-name">Kavya Uppal</span>
+          <span class="member-meta">IMSA High School Student 2023</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Chengyuan Xue</span>
+          <span class="member-meta">U of Toronto REU 2023</span>
+          <span class="member-dest member-first-job">University of Toronto</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">William Zhu</span>
+          <span class="member-meta">UChicago High School Student 2022</span>
+          <span class="member-dest member-first-job">Yale University</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Theo William Guidroz</span>
+          <span class="member-meta">Undergraduate 2021–2022</span>
+          <span class="member-dest member-first-job">Software Engineer, Google</span>
+        </div>
+        <div class="member-row">
+          <span class="member-name">Mario A. DeLaGarza</span>
+          <span class="member-meta">Undergraduate 2019</span>
+          <span class="member-dest member-first-job">Software Engineer, Google</span>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <span>Yan Yan · <a href="mailto:yyan55@uic.edu">yyan55@uic.edu</a></span>
+      <span>University of Illinois Chicago</span>
+    </footer>
+
+  </div><!-- .main-inner -->
+</main>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const match = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Set initial active on load
+  navLinks[0] && navLinks[0].classList.add('active');
 </script>
-
-<!-- End Document
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 </body>
-</html>
