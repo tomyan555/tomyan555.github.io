@@ -61,7 +61,7 @@ body {
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center top;
   margin-bottom: 1.75rem;
   flex-shrink: 0;
@@ -350,6 +350,10 @@ section { margin-bottom: 4.5rem; scroll-margin-top: 2.5rem; }
 }
 
 .pub-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.4rem;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 8px;
@@ -428,6 +432,29 @@ section { margin-bottom: 4.5rem; scroll-margin-top: 2.5rem; }
   transition: opacity 0.15s;
 }
 .scholar-link:hover { opacity: 0.7; }
+
+.pub-thumb {
+  width: 220px;
+  aspect-ratio: 16 / 10;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12), 0 2px 10px rgba(0,0,0,0.08);
+}
+.pub-thumb a { display: block; width: 100%; height: 100%; }
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.pub-body { min-width: 0; }
+@media (max-width: 520px) {
+  .pub-card { grid-template-columns: 1fr; gap: 0.9rem; }
+  .pub-thumb { width: 100%; max-width: 360px; }
+}
 
 /* ── Teaching ───────────────────────────────────────────── */
 .course-table { width: 100%; border-collapse: collapse; }
@@ -644,320 +671,455 @@ footer a:hover { color: var(--ink); }
       <div class="pub-grid">
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2026</span>
-          <div class="pub-title">Inline Critic Steers Image Editing</div>
-          <div class="pub-authors">Weitai Kang, Xiaohang Zhan, Yizhou Wang, Mang Tik Chiu, Jason Kuen, Kangning Liu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2605.12724" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2605.12724" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/inline-critic.jpg" alt="Overview figure: Inline Critic Steers Image Editing" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2026</span>
+            <div class="pub-title">Inline Critic Steers Image Editing</div>
+            <div class="pub-authors">Weitai Kang, Xiaohang Zhan, Yizhou Wang, Mang Tik Chiu, Jason Kuen, Kangning Liu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2605.12724" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2026</span>
-          <div class="pub-title">PRISM: Primitive Routing via In-context Skill Mixing for Lifelong VLA</div>
-          <div class="pub-authors">Jiachen Tao, Gengyu Zhang, Haoxuan Wang, Bing Liu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2611.08917" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2611.08917" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/prism.jpg" alt="Overview figure: PRISM: Primitive Routing via In-context Skill Mixing for Lifelong VLA" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2026</span>
+            <div class="pub-title">PRISM: Primitive Routing via In-context Skill Mixing for Lifelong VLA</div>
+            <div class="pub-authors">Jiachen Tao, Gengyu Zhang, Haoxuan Wang, Bing Liu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2611.08917" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2026 · Evaluations &amp; Datasets Track</span>
-          <div class="pub-title">DD-Ranking: Rethinking the Evaluation of Dataset Distillation</div>
-          <div class="pub-authors">Zekai Li, Xinhao Zhong, Samir Khaki, … Yuzhang Shang, … <span class="me">Yan Yan</span>, … Yang You, Kai Wang</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2505.13300" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2505.13300" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/dd-ranking.jpg" alt="Overview figure: DD-Ranking: Rethinking the Evaluation of Dataset Distillation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2026 · Evaluations &amp; Datasets Track</span>
+            <div class="pub-title">DD-Ranking: Rethinking the Evaluation of Dataset Distillation</div>
+            <div class="pub-authors">Zekai Li, Xinhao Zhong, Samir Khaki, … Yuzhang Shang, … <span class="me">Yan Yan</span>, … Yang You, Kai Wang</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2505.13300" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CoRL 2026</span>
-          <div class="pub-title">Cue the Flow: Steering Flow-Matching Policies for Open-World Delivery Manipulation</div>
-          <div class="pub-authors">Haoxuan Wang, Griffin Galimi, Junhua Huang, Selina Song, Wayne Wu, <span class="me">Yan Yan</span>, Bolei Zhou</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2609.38989" target="_blank" rel="noopener">Paper</a><a href="https://hatchetproject.github.io/delivery_steer/" target="_blank" rel="noopener">Project</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2609.38989" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cue-the-flow.jpg" alt="Overview figure: Cue the Flow: Steering Flow-Matching Policies for Open-World Delivery Manipulation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CoRL 2026</span>
+            <div class="pub-title">Cue the Flow: Steering Flow-Matching Policies for Open-World Delivery Manipulation</div>
+            <div class="pub-authors">Haoxuan Wang, Griffin Galimi, Junhua Huang, Selina Song, Wayne Wu, <span class="me">Yan Yan</span>, Bolei Zhou</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2609.38989" target="_blank" rel="noopener">Paper</a><a href="https://hatchetproject.github.io/delivery_steer/" target="_blank" rel="noopener">Project</a></div>
+          </div>
         </div>
 
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2026</span>
-          <div class="pub-title">RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction</div>
-          <div class="pub-authors">Feiran Wang, Zezhou Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2603.20588" target="_blank" rel="noopener">Paper</a><a href="https://raymap3r.github.io/" target="_blank" rel="noopener">Project</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2603.20588" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/raymap3r.jpg" alt="Overview figure: RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2026</span>
+            <div class="pub-title">RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction</div>
+            <div class="pub-authors">Feiran Wang, Zezhou Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2603.20588" target="_blank" rel="noopener">Paper</a><a href="https://raymap3r.github.io/" target="_blank" rel="noopener">Project</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2026</span>
-          <div class="pub-title">VLA Knows Its Limits</div>
-          <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Ramana Rao Kompella, Gaowen Liu</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2602.21445" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hatchetProject/AutoHorizon" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2602.21445" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/vla-limits.jpg" alt="Overview figure: VLA Knows Its Limits" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2026</span>
+            <div class="pub-title">VLA Knows Its Limits</div>
+            <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Ramana Rao Kompella, Gaowen Liu</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2602.21445" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hatchetProject/AutoHorizon" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICML 2026</span>
-          <div class="pub-title">ReflFlow: Learning Geometry-Guided Ray Tracing for Dynamic Specular Reconstruction</div>
-          <div class="pub-authors">Jiachen Tao, Junyi Wu, Haoxuan Wang, Zongxin Yang, Dawen Cai, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2512.10095" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2512.10095" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/reflflow.jpg" alt="Overview figure: ReflFlow: Learning Geometry-Guided Ray Tracing for Dynamic Specular Reconstruction" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICML 2026</span>
+            <div class="pub-title">ReflFlow: Learning Geometry-Guided Ray Tracing for Dynamic Specular Reconstruction</div>
+            <div class="pub-authors">Jiachen Tao, Junyi Wu, Haoxuan Wang, Zongxin Yang, Dawen Cai, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2512.10095" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICML 2026</span>
-          <div class="pub-title">MVI-Bench: A Comprehensive Benchmark for Evaluating Robustness to Misleading Visual Inputs in LVLMs</div>
-          <div class="pub-authors">Huiyi Chen, Jiawei Peng, Dehai Min, Changchang Sun, Kaijie Chen, <span class="me">Yan Yan</span>, Xu Yang, Lu Cheng</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2511.14159" target="_blank" rel="noopener">Paper</a><a href="https://github.com/chenyil6/MVI-Bench" target="_blank" rel="noopener">Code</a></div>
-        </div>        
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2511.14159" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/mvi-bench.jpg" alt="Overview figure: MVI-Bench: A Comprehensive Benchmark for Evaluating Robustness to Misleading Visual Inputs in LVLMs" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICML 2026</span>
+            <div class="pub-title">MVI-Bench: A Comprehensive Benchmark for Evaluating Robustness to Misleading Visual Inputs in LVLMs</div>
+            <div class="pub-authors">Huiyi Chen, Jiawei Peng, Dehai Min, Changchang Sun, Kaijie Chen, <span class="me">Yan Yan</span>, Xu Yang, Lu Cheng</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2511.14159" target="_blank" rel="noopener">Paper</a><a href="https://github.com/chenyil6/MVI-Bench" target="_blank" rel="noopener">Code</a></div>
+          </div>
+        </div>
         
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2026</span>
-          <div class="pub-title">Consistent Instance Field for Dynamic Scene Understanding</div>
-          <div class="pub-authors">Junyi Wu, Van Nguyen Nguyen, Benjamin Planche, Jiachen Tao, Changchang Sun, Zhongpai Gao, Zhenghao Zhao, Anwesa Choudhuri, Gengyu Zhang, Meng Zheng, Feiran Wang, Terrence Chen, <span class="me">Yan Yan</span>, Ziyan Wu</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2512.14126" target="_blank" rel="noopener">Paper</a><a href="https://adreamwu.github.io/Consistent-Instance-Field/" target="_blank" rel="noopener">Project</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2512.14126" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cif.jpg" alt="Overview figure: Consistent Instance Field for Dynamic Scene Understanding" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2026</span>
+            <div class="pub-title">Consistent Instance Field for Dynamic Scene Understanding</div>
+            <div class="pub-authors">Junyi Wu, Van Nguyen Nguyen, Benjamin Planche, Jiachen Tao, Changchang Sun, Zhongpai Gao, Zhenghao Zhao, Anwesa Choudhuri, Gengyu Zhang, Meng Zheng, Feiran Wang, Terrence Chen, <span class="me">Yan Yan</span>, Ziyan Wu</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2512.14126" target="_blank" rel="noopener">Paper</a><a href="https://adreamwu.github.io/Consistent-Instance-Field/" target="_blank" rel="noopener">Project</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2026</span>
-          <div class="pub-title">VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction</div>
-          <div class="pub-authors">Weitai Kang, Jason Kuen, Mengwei Ren, Zijun Wei, <span class="me">Yan Yan</span>, Kangning Liu</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2512.11099" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2512.11099" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/vgent.jpg" alt="Overview figure: VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2026</span>
+            <div class="pub-title">VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction</div>
+            <div class="pub-authors">Weitai Kang, Jason Kuen, Mengwei Ren, Zijun Wei, <span class="me">Yan Yan</span>, Kangning Liu</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2512.11099" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICLR 2026</span>
-          <div class="pub-title">Real-Time Robot Execution with Masked Action Chunking</div>
-          <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Yuzhang Shang, Ramana Rao Kompella, Gaowen Liu</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2601.20130" target="_blank" rel="noopener">Paper</a><a href="https://remac-async.github.io/" target="_blank" rel="noopener">Project</a><a href="https://github.com/hatchetProject/REMAC" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2601.20130" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/remac.jpg" alt="Overview figure: Real-Time Robot Execution with Masked Action Chunking" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICLR 2026</span>
+            <div class="pub-title">Real-Time Robot Execution with Masked Action Chunking</div>
+            <div class="pub-authors">Haoxuan Wang, Gengyu Zhang, <span class="me">Yan Yan</span>, Yuzhang Shang, Ramana Rao Kompella, Gaowen Liu</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2601.20130" target="_blank" rel="noopener">Paper</a><a href="https://remac-async.github.io/" target="_blank" rel="noopener">Project</a><a href="https://github.com/hatchetProject/REMAC" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICLR 2026</span>
-          <div class="pub-title">GuirlVG: Incentivize GUI Visual Grounding via Empirical Exploration on Reinforcement Learning</div>
-          <div class="pub-authors">Weitai Kang, Bin Lei, Gaowen Liu, Caiwen Ding, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2508.04389" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/GuirlVG" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2508.04389" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/guirlvg.jpg" alt="Overview figure: GuirlVG: Incentivize GUI Visual Grounding via Empirical Exploration on Reinforcement Learning" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICLR 2026</span>
+            <div class="pub-title">GuirlVG: Incentivize GUI Visual Grounding via Empirical Exploration on Reinforcement Learning</div>
+            <div class="pub-authors">Weitai Kang, Bin Lei, Gaowen Liu, Caiwen Ding, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2508.04389" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/GuirlVG" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICLR 2026</span>
-          <div class="pub-title">CogniMap3D: Cognitive 3D Mapping and Rapid Retrieval</div>
-          <div class="pub-authors">Feiran Wang, Junyi Wu, Dawen Cai, Yuan Hong, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2601.08175" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Brack-Wang/cognimap3D" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2601.08175" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cognimap3d.jpg" alt="Overview figure: CogniMap3D: Cognitive 3D Mapping and Rapid Retrieval" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICLR 2026</span>
+            <div class="pub-title">CogniMap3D: Cognitive 3D Mapping and Rapid Retrieval</div>
+            <div class="pub-authors">Feiran Wang, Junyi Wu, Dawen Cai, Yuan Hong, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2601.08175" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Brack-Wang/cognimap3D" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2025</span>
-          <div class="pub-title">X-Field: A Physically Informed Representation for 3D X-ray Reconstruction</div>
-          <div class="pub-authors">Feiran Wang, Jiachen Tao, Junyi Wu, Haoxuan Wang, Bin Duan, Kai Wang, Zongxin Yang, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="#">Paper</a><a href="https://brack-wang.github.io/XField/" target="_blank" rel="noopener">Project</a><a href="https://github.com/Brack-Wang/X-Field" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2503.08596" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/xfield.jpg" alt="Overview figure: X-Field: A Physically Informed Representation for 3D X-ray Reconstruction" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2025</span>
+            <div class="pub-title">X-Field: A Physically Informed Representation for 3D X-ray Reconstruction</div>
+            <div class="pub-authors">Feiran Wang, Jiachen Tao, Junyi Wu, Haoxuan Wang, Bin Duan, Kai Wang, Zongxin Yang, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2503.08596" target="_blank" rel="noopener">Paper</a><a href="https://brack-wang.github.io/XField/" target="_blank" rel="noopener">Project</a><a href="https://github.com/Brack-Wang/X-Field" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2025</span>
-          <div class="pub-title">Orientation-anchored Hyper-Gaussian for 4D Reconstruction from Casual Videos</div>
-          <div class="pub-authors">Junyi Wu, Jiachen Tao, Haoxuan Wang, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2509.23492" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/OriGS" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2509.23492" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/origs.jpg" alt="Overview figure: Orientation-anchored Hyper-Gaussian for 4D Reconstruction from Casual Videos" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2025</span>
+            <div class="pub-title">Orientation-anchored Hyper-Gaussian for 4D Reconstruction from Casual Videos</div>
+            <div class="pub-authors">Junyi Wu, Jiachen Tao, Haoxuan Wang, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2509.23492" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/OriGS" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2025</span>
-          <div class="pub-title">Efficient Multimodal Dataset Distillation via Generative Models</div>
-          <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2509.15472" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/EDGE" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2509.15472" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/edge.jpg" alt="Overview figure: Efficient Multimodal Dataset Distillation via Generative Models" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2025</span>
+            <div class="pub-title">Efficient Multimodal Dataset Distillation via Generative Models</div>
+            <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2509.15472" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/EDGE" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2025</span>
-          <div class="pub-title">InfantAgent-Next: A Multimodal Generalist Agent for Automated Computer Interaction</div>
-          <div class="pub-authors">Bin Lei, Weitai Kang, Zijian Zhang, Winson Chen, Xi Xie, Shan Zuo, Mimi Xie, Ali Payani, Mingyi Hong, <span class="me">Yan Yan</span>, Caiwen Ding</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2505.10887" target="_blank" rel="noopener">Paper</a><a href="https://github.com/bin123apple/InfantAgent" target="_blank" rel="noopener">Code</a></div>
-        </div>        
-
-        <div class="pub-card">
-          <span class="pub-venue">ICCV 2025</span>
-          <div class="pub-title">Robin3D: Improving 3D Large Language Model via Robust Instruction Tuning</div>
-          <div class="pub-authors">Weitai Kang, Haifeng Huang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2410.00255" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/Robin3D" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2505.10887" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/infantagent.jpg" alt="Overview figure: InfantAgent-Next: A Multimodal Generalist Agent for Automated Computer Interaction" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2025</span>
+            <div class="pub-title">InfantAgent-Next: A Multimodal Generalist Agent for Automated Computer Interaction</div>
+            <div class="pub-authors">Bin Lei, Weitai Kang, Zijian Zhang, Winson Chen, Xi Xie, Shan Zuo, Mimi Xie, Ali Payani, Mingyi Hong, <span class="me">Yan Yan</span>, Caiwen Ding</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2505.10887" target="_blank" rel="noopener">Paper</a><a href="https://github.com/bin123apple/InfantAgent" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2025</span>
-          <div class="pub-title">CaO2: Rectifying Inconsistencies in Diffusion-Based Dataset Distillation</div>
-          <div class="pub-authors">Haoxuan Wang, Zhenghao Zhao, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="#">Paper</a><a href="https://github.com/hatchetProject/CaO2" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2410.00255" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/robin3d.jpg" alt="Overview figure: Robin3D: Improving 3D Large Language Model via Robust Instruction Tuning" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2025</span>
+            <div class="pub-title">Robin3D: Improving 3D Large Language Model via Robust Instruction Tuning</div>
+            <div class="pub-authors">Weitai Kang, Haifeng Huang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2410.00255" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/Robin3D" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2025</span>
-          <div class="pub-title">QuEST: Low-Bit Diffusion Model Quantization via Efficient Selective Finetuning</div>
-          <div class="pub-authors">Haoxuan Wang, Yuzhang Shang, Zhihang Yuan, Junyi Wu, Junchi Yan, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2402.03666" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hatchetProject/QuEST" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2506.22637" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cao2.jpg" alt="Overview figure: CaO2: Rectifying Inconsistencies in Diffusion-Based Dataset Distillation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2025</span>
+            <div class="pub-title">CaO2: Rectifying Inconsistencies in Diffusion-Based Dataset Distillation</div>
+            <div class="pub-authors">Haoxuan Wang, Zhenghao Zhao, Junyi Wu, Yuzhang Shang, Gaowen Liu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2506.22637" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hatchetProject/CaO2" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2025</span>
-          <div class="pub-title">LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models</div>
-          <div class="pub-authors">Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2403.15388" target="_blank" rel="noopener">Paper</a><a href="https://llava-prumerge.github.io/" target="_blank" rel="noopener">Project</a><a href="https://github.com/42Shawn/LLaVA-PruMerge" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2402.03666" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/quest.jpg" alt="Overview figure: QuEST: Low-Bit Diffusion Model Quantization via Efficient Selective Finetuning" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2025</span>
+            <div class="pub-title">QuEST: Low-Bit Diffusion Model Quantization via Efficient Selective Finetuning</div>
+            <div class="pub-authors">Haoxuan Wang, Yuzhang Shang, Zhihang Yuan, Junyi Wu, Junchi Yan, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2402.03666" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hatchetProject/QuEST" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2025</span>
-          <div class="pub-title">MaskSAM: Auto-Prompt SAM with Mask Classification for Volumetric Medical Image Segmentation</div>
-          <div class="pub-authors">Bin Xie, Hao Tang, Bin Duan, Dawen Cai, <span class="me">Yan Yan</span>, Gady Agam</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2403.14103" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2403.15388" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/prumerge.jpg" alt="Overview figure: LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2025</span>
+            <div class="pub-title">LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models</div>
+            <div class="pub-authors">Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2403.15388" target="_blank" rel="noopener">Paper</a><a href="https://llava-prumerge.github.io/" target="_blank" rel="noopener">Project</a><a href="https://github.com/42Shawn/LLaVA-PruMerge" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICLR 2025</span>
-          <div class="pub-title">Intent3D: 3D Object Detection in RGB-D Scans Based on Human Intention</div>
-          <div class="pub-authors">Weitai Kang, Mengxue Qu, Jyoti Kini, Yunchao Wei, Mubarak Shah, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2405.18295" target="_blank" rel="noopener">Paper</a><a href="https://weitaikang.github.io/Intent3D-webpage/" target="_blank" rel="noopener">Project</a><a href="https://github.com/WeitaiKang/Intent3D" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2403.14103" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/masksam.jpg" alt="Overview figure: MaskSAM: Auto-Prompt SAM with Mask Classification for Volumetric Medical Image Segmentation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2025</span>
+            <div class="pub-title">MaskSAM: Auto-Prompt SAM with Mask Classification for Volumetric Medical Image Segmentation</div>
+            <div class="pub-authors">Bin Xie, Hao Tang, Bin Duan, Dawen Cai, <span class="me">Yan Yan</span>, Gady Agam</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2403.14103" target="_blank" rel="noopener">Paper</a></div>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2405.18295" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/intent3d.jpg" alt="Overview figure: Intent3D: 3D Object Detection in RGB-D Scans Based on Human Intention" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICLR 2025</span>
+            <div class="pub-title">Intent3D: 3D Object Detection in RGB-D Scans Based on Human Intention</div>
+            <div class="pub-authors">Weitai Kang, Mengxue Qu, Jyoti Kini, Yunchao Wei, Mubarak Shah, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2405.18295" target="_blank" rel="noopener">Paper</a><a href="https://weitaikang.github.io/Intent3D-webpage/" target="_blank" rel="noopener">Project</a><a href="https://github.com/WeitaiKang/Intent3D" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2025</span>
-          <div class="pub-title">Enhancing Dance-to-Music Generation via Negative Conditioning Latent Diffusion Model</div>
-          <div class="pub-authors">Changchang Sun, Gaowen Liu, Charles Fleming, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2503.22138" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2503.22138" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/dance2music.jpg" alt="Overview figure: Enhancing Dance-to-Music Generation via Negative Conditioning Latent Diffusion Model" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2025</span>
+            <div class="pub-title">Enhancing Dance-to-Music Generation via Negative Conditioning Latent Diffusion Model</div>
+            <div class="pub-authors">Changchang Sun, Gaowen Liu, Charles Fleming, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2503.22138" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2025</span>
-          <div class="pub-title">Distilling Long-tailed Datasets</div>
-          <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Yuzhang Shang, Kai Wang, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2408.14506" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/LTDD" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2408.14506" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/ltdd.jpg" alt="Overview figure: Distilling Long-tailed Datasets" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2025</span>
+            <div class="pub-title">Distilling Long-tailed Datasets</div>
+            <div class="pub-authors">Zhenghao Zhao, Haoxuan Wang, Yuzhang Shang, Kai Wang, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2408.14506" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/LTDD" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2024</span>
-          <div class="pub-title">Versatile Navigation under Partial Observability via Value-Guided Diffusion Policy</div>
-          <div class="pub-authors">Gengyu Zhang, Hao Tang, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2404.02176" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2404.02176" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/navigation.jpg" alt="Overview figure: Versatile Navigation under Partial Observability via Value-Guided Diffusion Policy" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2024</span>
+            <div class="pub-title">Versatile Navigation under Partial Observability via Value-Guided Diffusion Policy</div>
+            <div class="pub-authors">Gengyu Zhang, Hao Tang, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2404.02176" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2024</span>
-          <div class="pub-title">Enhancing Post-training Quantization Calibration through Contrastive Learning</div>
-          <div class="pub-authors">Yuzhang Shang, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="#">Paper</a></div>
+          <div class="pub-thumb"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shang_Enhancing_Post-training_Quantization_Calibration_through_Contrastive_Learning_CVPR_2024_paper.pdf" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cl-calib.jpg" alt="Overview figure: Enhancing Post-training Quantization Calibration through Contrastive Learning" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2024</span>
+            <div class="pub-title">Enhancing Post-training Quantization Calibration through Contrastive Learning</div>
+            <div class="pub-authors">Yuzhang Shang, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shang_Enhancing_Post-training_Quantization_Calibration_through_Contrastive_Learning_CVPR_2024_paper.pdf" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2024</span>
-          <div class="pub-title">On the Faithfulness of Vision Transformer Explanations</div>
-          <div class="pub-authors">Junyi Wu, Weitai Kang, Hao Tang, Yuan Hong, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2404.01415" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/SaCo" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2404.01415" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/saco.jpg" alt="Overview figure: On the Faithfulness of Vision Transformer Explanations" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2024</span>
+            <div class="pub-title">On the Faithfulness of Vision Transformer Explanations</div>
+            <div class="pub-authors">Junyi Wu, Weitai Kang, Hao Tang, Yuan Hong, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2404.01415" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/SaCo" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2024</span>
-          <div class="pub-title">Token Transformation Matters: Towards Faithful Post-hoc Explanation for Vision Transformer</div>
-          <div class="pub-authors">Junyi Wu, Bin Duan, Weitai Kang, Hao Tang, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2403.14552" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2403.14552" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/tokentm.jpg" alt="Overview figure: Token Transformation Matters: Towards Faithful Post-hoc Explanation for Vision Transformer" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2024</span>
+            <div class="pub-title">Token Transformation Matters: Towards Faithful Post-hoc Explanation for Vision Transformer</div>
+            <div class="pub-authors">Junyi Wu, Bin Duan, Weitai Kang, Hao Tang, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2403.14552" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2024</span>
-          <div class="pub-title">Efficient Multitask Dense Predictor via Binarization</div>
-          <div class="pub-authors">Yuzhang Shang, Dan Xu, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2405.14136" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/BiMTDP" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2405.14136" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/bimtdp.jpg" alt="Overview figure: Efficient Multitask Dense Predictor via Binarization" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2024</span>
+            <div class="pub-title">Efficient Multitask Dense Predictor via Binarization</div>
+            <div class="pub-authors">Yuzhang Shang, Dan Xu, Gaowen Liu, Ramana Rao Kompella, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2405.14136" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/BiMTDP" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2024</span>
-          <div class="pub-title">SegVG: Transferring Object Bounding Box to Segmentation for Visual Grounding</div>
-          <div class="pub-authors">Weitai Kang, Gaowen Liu, Mubarak Shah, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2407.03200" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/SegVG" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2407.03200" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/segvg.jpg" alt="Overview figure: SegVG: Transferring Object Bounding Box to Segmentation for Visual Grounding" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2024</span>
+            <div class="pub-title">SegVG: Transferring Object Bounding Box to Segmentation for Visual Grounding</div>
+            <div class="pub-authors">Weitai Kang, Gaowen Liu, Mubarak Shah, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2407.03200" target="_blank" rel="noopener">Paper</a><a href="https://github.com/WeitaiKang/SegVG" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2024</span>
-          <div class="pub-title">Dataset Quantization with Active Learning based Adaptive Sampling</div>
-          <div class="pub-authors">Zhenghao Zhao, Yuzhang Shang, Junyi Wu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2407.07268" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/DQAS" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2407.07268" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/dqas.jpg" alt="Overview figure: Dataset Quantization with Active Learning based Adaptive Sampling" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2024</span>
+            <div class="pub-title">Dataset Quantization with Active Learning based Adaptive Sampling</div>
+            <div class="pub-authors">Zhenghao Zhao, Yuzhang Shang, Junyi Wu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2407.07268" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ichbill/DQAS" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2024</span>
-          <div class="pub-title">PTQ4DiT: Post-training Quantization for Diffusion Transformers</div>
-          <div class="pub-authors">Junyi Wu, Haoxuan Wang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2405.16005" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/PTQ4DiT" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2405.16005" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/ptq4dit.jpg" alt="Overview figure: PTQ4DiT: Post-training Quantization for Diffusion Transformers" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2024</span>
+            <div class="pub-title">PTQ4DiT: Post-training Quantization for Diffusion Transformers</div>
+            <div class="pub-authors">Junyi Wu, Haoxuan Wang, Yuzhang Shang, Mubarak Shah, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2405.16005" target="_blank" rel="noopener">Paper</a><a href="https://github.com/adreamwu/PTQ4DiT" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2023</span>
-          <div class="pub-title">MIM4DD: Mutual Information Maximization for Dataset Distillation</div>
-          <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2312.16627" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2312.16627" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/mim4dd.jpg" alt="Overview figure: MIM4DD: Mutual Information Maximization for Dataset Distillation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2023</span>
+            <div class="pub-title">MIM4DD: Mutual Information Maximization for Dataset Distillation</div>
+            <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2312.16627" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">NeurIPS 2023</span>
-          <div class="pub-title">Boundary Guided Mixing Trajectory for Semantic Control with Diffusion Models</div>
-          <div class="pub-authors">Ye Zhu, Yu Wu, Zhiwei Deng, Olga Russakovsky, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2302.08357" target="_blank" rel="noopener">Paper</a><a href="https://l-yezhu.github.io/BoundaryDiffusion/" target="_blank" rel="noopener">Project</a><a href="https://github.com/L-YeZhu/BoundaryDiffusion" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2302.08357" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/boundary-diffusion.jpg" alt="Overview figure: Boundary Guided Mixing Trajectory for Semantic Control with Diffusion Models" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">NeurIPS 2023</span>
+            <div class="pub-title">Boundary Guided Mixing Trajectory for Semantic Control with Diffusion Models</div>
+            <div class="pub-authors">Ye Zhu, Yu Wu, Zhiwei Deng, Olga Russakovsky, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2302.08357" target="_blank" rel="noopener">Paper</a><a href="https://l-yezhu.github.io/BoundaryDiffusion/" target="_blank" rel="noopener">Project</a><a href="https://github.com/L-YeZhu/BoundaryDiffusion" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2023</span>
-          <div class="pub-title">Towards Saner Deep Image Registration</div>
-          <div class="pub-authors">Bin Duan, Ming Zhong, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2307.09696" target="_blank" rel="noopener">Paper</a><a href="https://github.com/tuffr5/Saner-deep-registration" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2307.09696" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/saner.jpg" alt="Overview figure: Towards Saner Deep Image Registration" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2023</span>
+            <div class="pub-title">Towards Saner Deep Image Registration</div>
+            <div class="pub-authors">Bin Duan, Ming Zhong, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2307.09696" target="_blank" rel="noopener">Paper</a><a href="https://github.com/tuffr5/Saner-deep-registration" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2023</span>
-          <div class="pub-title">Causal-DFQ: Causality Guided Data-free Network Quantization</div>
-          <div class="pub-authors">Yuzhang Shang, Bingxin Xu, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2309.13682" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/Causal-DFQ" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2309.13682" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/causal-dfq.jpg" alt="Overview figure: Causal-DFQ: Causality Guided Data-free Network Quantization" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2023</span>
+            <div class="pub-title">Causal-DFQ: Causality Guided Data-free Network Quantization</div>
+            <div class="pub-authors">Yuzhang Shang, Bingxin Xu, Gaowen Liu, Ramana Kompella, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2309.13682" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/Causal-DFQ" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">CVPR 2023</span>
-          <div class="pub-title">Post-training Quantization on Diffusion Models</div>
-          <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, Bin Xie, Bingzhe Wu, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2211.15736" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/PTQ4DM" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2211.15736" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/ptq4dm.jpg" alt="Overview figure: Post-training Quantization on Diffusion Models" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">CVPR 2023</span>
+            <div class="pub-title">Post-training Quantization on Diffusion Models</div>
+            <div class="pub-authors">Yuzhang Shang, Zhihang Yuan, Bin Xie, Bingzhe Wu, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2211.15736" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/PTQ4DM" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICLR 2023</span>
-          <div class="pub-title">Discrete Contrastive Diffusion for Cross-Modal Music and Image Generation</div>
-          <div class="pub-authors">Ye Zhu, Yu Wu, Kyle Olszewski, Jian Ren, Sergey Tulyakov, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2206.07771" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/CDCD" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2206.07771" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cdcd.jpg" alt="Overview figure: Discrete Contrastive Diffusion for Cross-Modal Music and Image Generation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICLR 2023</span>
+            <div class="pub-title">Discrete Contrastive Diffusion for Cross-Modal Music and Image Generation</div>
+            <div class="pub-authors">Ye Zhu, Yu Wu, Kyle Olszewski, Jian Ren, Sergey Tulyakov, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2206.07771" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/CDCD" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2022</span>
-          <div class="pub-title">Lipschitz Continuity Retained Binary Neural Network</div>
-          <div class="pub-authors">Yuzhang Shang, Dan Xu, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2207.06540" target="_blank" rel="noopener">Paper</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2207.06540" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/lcr-bnn.jpg" alt="Overview figure: Lipschitz Continuity Retained Binary Neural Network" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2022</span>
+            <div class="pub-title">Lipschitz Continuity Retained Binary Neural Network</div>
+            <div class="pub-authors">Yuzhang Shang, Dan Xu, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2207.06540" target="_blank" rel="noopener">Paper</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2022</span>
-          <div class="pub-title">Learning Omnidirectional Flow in 360° Video via Siamese Representation</div>
-          <div class="pub-authors">Keshav Bhandari, Bin Duan, Gaowen Liu, Hugo Latapie, Ziliang Zong, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2208.03620" target="_blank" rel="noopener">Paper</a><a href="https://siamlof.github.io/" target="_blank" rel="noopener">Project</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2208.03620" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/siamlof.jpg" alt="Overview figure: Learning Omnidirectional Flow in 360° Video via Siamese Representation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2022</span>
+            <div class="pub-title">Learning Omnidirectional Flow in 360° Video via Siamese Representation</div>
+            <div class="pub-authors">Keshav Bhandari, Bin Duan, Gaowen Liu, Hugo Latapie, Ziliang Zong, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2208.03620" target="_blank" rel="noopener">Paper</a><a href="https://siamlof.github.io/" target="_blank" rel="noopener">Project</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2022</span>
-          <div class="pub-title">Network Binarization via Contrastive Learning</div>
-          <div class="pub-authors">Yuzhang Shang, Dan Xu, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2207.02970" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/CMIM" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2207.02970" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/cmim.jpg" alt="Overview figure: Network Binarization via Contrastive Learning" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2022</span>
+            <div class="pub-title">Network Binarization via Contrastive Learning</div>
+            <div class="pub-authors">Yuzhang Shang, Dan Xu, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2207.02970" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/CMIM" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2022</span>
-          <div class="pub-title">Quantized GAN for Complex Music Generation from Dance Videos</div>
-          <div class="pub-authors">Ye Zhu, Kyle Olszewski, Yu Wu, Panos Achlioptas, Menglei Chai, <span class="me">Yan Yan</span>, Sergey Tulyakov</div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2204.00604" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/D2M-GAN" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2204.00604" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/d2m-gan.jpg" alt="Overview figure: Quantized GAN for Complex Music Generation from Dance Videos" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2022</span>
+            <div class="pub-title">Quantized GAN for Complex Music Generation from Dance Videos</div>
+            <div class="pub-authors">Ye Zhu, Kyle Olszewski, Yu Wu, Panos Achlioptas, Menglei Chai, <span class="me">Yan Yan</span>, Sergey Tulyakov</div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2204.00604" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/D2M-GAN" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ICCV 2021</span>
-          <div class="pub-title">Lipschitz Continuity Guided Knowledge Distillation</div>
-          <div class="pub-authors">Yuzhang Shang, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2108.12905" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/LONDON" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2108.12905" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/london.jpg" alt="Overview figure: Lipschitz Continuity Guided Knowledge Distillation" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ICCV 2021</span>
+            <div class="pub-title">Lipschitz Continuity Guided Knowledge Distillation</div>
+            <div class="pub-authors">Yuzhang Shang, Bin Duan, Ziliang Zong, Liqiang Nie, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2108.12905" target="_blank" rel="noopener">Paper</a><a href="https://github.com/42Shawn/LONDON" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
         <div class="pub-card">
-          <span class="pub-venue">ECCV 2020</span>
-          <div class="pub-title">Describing Unseen Videos via Multi-Modal Cooperative Dialog Agents</div>
-          <div class="pub-authors">Ye Zhu, Yu Wu, Yi Yang, <span class="me">Yan Yan</span></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2008.07935" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/Video-Description-via-Dialog-Agents-ECCV2020" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-thumb"><a href="https://arxiv.org/abs/2008.07935" target="_blank" rel="noopener" tabindex="-1"><img src="assets/teasers/dialog-agents.jpg" alt="Overview figure: Describing Unseen Videos via Multi-Modal Cooperative Dialog Agents" loading="lazy"></a></div>
+          <div class="pub-body">
+            <span class="pub-venue">ECCV 2020</span>
+            <div class="pub-title">Describing Unseen Videos via Multi-Modal Cooperative Dialog Agents</div>
+            <div class="pub-authors">Ye Zhu, Yu Wu, Yi Yang, <span class="me">Yan Yan</span></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2008.07935" target="_blank" rel="noopener">Paper</a><a href="https://github.com/L-YeZhu/Video-Description-via-Dialog-Agents-ECCV2020" target="_blank" rel="noopener">Code</a></div>
+          </div>
         </div>
 
       </div>
